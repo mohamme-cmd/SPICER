@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<meta name="description" content="Spicer — Ethical hacking, penetration testing and cybersecurity services.">
+<title>Spicer — Cybersecurity & Ethical Hacking</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#080d0b;--bg2:#0c1410;--panel:#101b15;--panel2:#132219;
+ --line:rgba(132,190,151,.15);--line2:rgba(132,255,169,.3);
+ --text:#edf7ef;--muted:#91a99a;--green:#8bffad;--green2:#35d875;
+ --lime:#c5ff83;--red:#ff6d79;--amber:#ffc66d;
+ --radius:18px;--max:1160px;--shadow:0 24px 70px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 8%,rgba(52,216,117,.12),transparent 34%),radial-gradient(ellipse at 10% 55%,rgba(42,128,83,.08),transparent 34%),linear-gradient(180deg,#080d0b,#0a100d 55%,#080d0b)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(160,255,190,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,255,190,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+.en{font-family:"Space Grotesk",sans-serif;direction:ltr;unicode-bidi:embed}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font:600 .76rem "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;direction:ltr}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.section-head h2{font:700 clamp(1.8rem,4vw,2.65rem)/1.2 "Space Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.04em;margin-top:12px}
+.section-head p{max-width:440px;color:var(--muted);font-size:.94rem}
+section{padding:94px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:10px;padding:12px 19px;font-weight:700;transition:.22s ease;cursor:pointer}
+.btn-primary{background:var(--green);color:#07110a;box-shadow:0 8px 30px rgba(139,255,173,.13)}
+.btn-primary:hover{background:var(--lime);transform:translateY(-2px);box-shadow:0 12px 35px rgba(139,255,173,.22)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.015)}
+.btn-ghost:hover{background:rgba(139,255,173,.08);border-color:var(--green);transform:translateY(-2px)}
+.arrow{font:1rem "Space Grotesk";direction:ltr}
+header{position:sticky;top:0;z-index:20;background:rgba(8,13,11,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font:700 1.25rem "Space Grotesk",sans-serif;direction:ltr}
+.brand-mark{width:36px;height:36px;border:1px solid var(--line2);border-radius:10px;display:grid;place-items:center;color:var(--green);background:rgba(139,255,173,.07);font:700 1.05rem "IBM Plex Mono",monospace;box-shadow:inset 0 0 18px rgba(139,255,173,.07)}
+.brand span:last-child{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:27px;color:#b4c6b9;font-size:.87rem}
+.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:9px;width:42px;height:42px;font-size:1.2rem}
+.hero{padding:92px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px;min-height:630px}
+.hero h1{font:700 clamp(2.8rem,6vw,5.15rem)/1.08 "Space Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.065em;margin:22px 0 20px;direction:ltr;text-align:left}
+.hero h1 span{color:var(--green);text-shadow:0 0 35px rgba(139,255,173,.15)}
+.hero-copy{font-size:1.03rem;color:#a9bbae;max-width:590px}
+.hero-copy strong{color:var(--text);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:.8rem}
+.meta-item{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero-visual{position:relative}
+.visual-glow{position:absolute;inset:10% 4%;background:rgba(65,220,122,.12);filter:blur(75px);z-index:-1}
+.dashboard{background:linear-gradient(145deg,rgba(20,34,25,.96),rgba(10,17,13,.98));border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transform:perspective(1000px) rotateY(-3deg)}
+.dash-top{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}
+.window-dots{display:flex;gap:6px;direction:ltr}.window-dots i{width:7px;height:7px;border-radius:50%;background:#42594a}.window-dots i:first-child{background:#ff6d79}.window-dots i:nth-child(2){background:#ffc66d}.window-dots i:nth-child(3){background:#8bffad}
+.dash-label{font:500 .7rem "IBM Plex Mono";color:#9bb4a2;direction:ltr}
+.dash-body{padding:22px}
+.dash-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.dash-heading strong{font:600 .95rem "Space Grotesk";direction:ltr}
+.status{font:500 .65rem "IBM Plex Mono";color:var(--green);background:rgba(139,255,173,.08);border:1px solid rgba(139,255,173,.2);border-radius:30px;padding:4px 9px;direction:ltr}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.metric{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:11px;padding:13px}
+.metric small{display:block;color:var(--muted);font-size:.68rem}.metric b{font:600 1.45rem "Space Grotesk";display:block;margin-top:3px}.metric b.green{color:var(--green)}
+.report-box{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.report-title{padding:11px 13px;background:rgba(255,255,255,.025);font-size:.76rem;display:flex;justify-content:space-between}
+.issue{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 13px;border-top:1px solid var(--line);font-size:.74rem}
+.severity{font:600 .61rem "IBM Plex Mono";padding:3px 7px;border-radius:5px;direction:ltr}
+.critical{color:#ff8490;background:rgba(255,109,121,.1)}.high{color:#ffc66d;background:rgba(255,198,109,.1)}.medium{color:#b6d7ff;background:rgba(115,166,255,.1)}
+.dash-foot{display:flex;justify-content:space-between;gap:10px;margin-top:17px;color:var(--muted);font: .65rem "IBM Plex Mono";direction:ltr}
+.trust-strip{border-block:1px solid var(--line);padding:20px 0;background:rgba(255,255,255,.012)}
+.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-inner span{color:var(--muted);font-size:.76rem}
+.trust-tags{display:flex;gap:10px;flex-wrap:wrap}
+.trust-tags b{font:500 .68rem "IBM Plex Mono";color:#b9cbbb;border:1px solid var(--line);border-radius:7px;padding:7px 11px;direction:ltr}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.service-card,.project-card{background:linear-gradient(145deg,rgba(17,29,21,.9),rgba(12,19,15,.9));border:1px solid var(--line);border-radius:var(--radius);padding:25px;transition:.25s;position:relative;overflow:hidden}
+.service-card:hover,.project-card:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.icon-box{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(139,255,173,.08);border:1px solid rgba(139,255,173,.16);color:var(--green);font:1.15rem "IBM Plex Mono"}
+.card-index{font: .7rem "IBM Plex Mono";color:#64796a;direction:ltr}
+.service-card h3{font:600 1.14rem "Space Grotesk","IBM Plex Sans Arabic";direction:ltr;text-align:left;margin-bottom:5px}
+.service-card .ar-title{font-weight:600;margin-bottom:11px}
+.service-card p{color:var(--muted);font-size:.87rem;min-height:54px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:21px;padding-top:15px;color:#a8bbaa;font-size:.75rem}
+.card-bottom span:last-child{font: .7rem "IBM Plex Mono";direction:ltr;color:var(--green)}
+.lab-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.terminal,.pass-card{background:#090f0b;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.terminal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#111b14;border-bottom:1px solid var(--line)}
+.terminal-head strong{font:600 .78rem "IBM Plex Mono";direction:ltr;color:#d5e7d9}
+.terminal-body{padding:19px;min-height:240px}
+.terminal pre{font: .77rem/2 "IBM Plex Mono",monospace;color:#a7cbb0;white-space:pre-wrap;direction:ltr;text-align:left;min-height:150px}
+.terminal pre .accent{color:var(--green)}.terminal pre .warn{color:var(--amber)}
+.terminal-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}
+.terminal-actions small{color:#6e8674;font: .65rem "IBM Plex Mono";direction:ltr}
+.pass-card{padding:23px}
+.pass-card h3{font:600 1rem "Space Grotesk";direction:ltr;text-align:left;margin-bottom:7px}
+.pass-card p{font-size:.8rem;color:var(--muted);margin-bottom:20px}
+.field{display:grid;gap:7px;margin-bottom:13px}
+.field label{font-size:.78rem;color:#c5d4c8}
+.field input,.field textarea,.field select{width:100%;background:#0a120d;border:1px solid var(--line);border-radius:9px;padding:12px 13px;color:var(--text);outline:none;transition:border .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}
+.strength-track{height:5px;background:#1b2b20;border-radius:10px;overflow:hidden;margin:13px 0 8px}
+.strength-fill{height:100%;width:0;background:var(--red);transition:width .25s,background .25s}
+.strength-label{display:flex;justify-content:space-between;font: .68rem "IBM Plex Mono";color:var(--muted);direction:ltr}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:16px}
+.check{font-size:.7rem;color:#7f9685}.check:before{content:"○";color:#617667;margin-inline-end:7px}.check.ok{color:var(--green)}.check.ok:before{content:"✓";color:var(--green)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.project-card{padding:23px}
+.project-card h3{font:600 1.25rem "Space Grotesk";direction:ltr;text-align:left;margin-bottom:9px}
+.project-card p{color:var(--muted);font-size:.85rem}
+.project-card .ar-desc{margin-top:5px}
+.project-footer{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
+.tech{font: .67rem "IBM Plex Mono";color:var(--green);background:rgba(139,255,173,.07);border:1px solid rgba(139,255,173,.14);padding:5px 9px;border-radius:6px;direction:ltr}
+.project-link{color:#9db4a2;font: .7rem "IBM Plex Mono";direction:ltr}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;counter-reset:step}
+.process-card{padding:20px 17px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.018);counter-increment:step}
+.process-card:before{content:"0" counter(step);font: .75rem "IBM Plex Mono";color:var(--green);display:block;margin-bottom:20px;direction:ltr}
+.process-card h3{font-size:.98rem;margin-bottom:8px}.process-card p{font-size:.78rem;color:var(--muted)}
+.faq{max-width:850px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:15px;font-weight:600;font-size:.9rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:1.2rem "Space Grotesk";color:var(--green);direction:ltr}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);font-size:.85rem;padding:12px 25px 0 0}
+.contact-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}
+.contact-copy h2{font:700 clamp(2rem,4vw,3rem)/1.2 "Space Grotesk","IBM Plex Sans Arabic";margin:15px 0;letter-spacing:-.04em}
+.contact-copy p{color:var(--muted);font-size:.9rem}
+.contact-note{margin-top:26px;border:1px solid var(--line);background:rgba(139,255,173,.035);padding:15px;border-radius:11px;color:#a9bbaa;font-size:.78rem}
+.contact-form{background:linear-gradient(145deg,#111d15,#0c140f);border:1px solid var(--line);border-radius:17px;padding:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form .full{grid-column:1/-1}
+.contact-form button{width:100%;margin-top:7px}
+.form-status{font-size:.78rem;color:var(--green);min-height:24px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:25px 0 32px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-inner p{font-size:.75rem;color:var(--muted)}
+.footer-links{display:flex;gap:17px;color:#9eb3a2;font-size:.75rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+ .nav-links{gap:15px}.hero{gap:35px;min-height:auto;padding-top:70px}.hero h1{font-size:clamp(2.7rem,7vw,4.2rem)}
+ .process{grid-template-columns:repeat(2,1fr)}.contact-wrap{gap:25px}
+}
+@media(max-width:700px){
+ .container{width:min(100% - 30px,var(--max))}
+ .nav{height:67px}.nav-actions>.btn{display:none}.menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:67px;left:15px;right:15px;padding:16px;background:#101a13;border:1px solid var(--line2);border-radius:13px;flex-direction:column;align-items:stretch;gap:0;box-shadow:var(--shadow)}
+ .nav-links.open{display:flex}.nav-links a{padding:10px 7px;border-bottom:1px solid var(--line)}.nav-links a:last-child{border:0}
+ .hero{grid-template-columns:1fr;padding:65px 0 55px;gap:40px}.hero h1{font-size:clamp(2.7rem,13vw,4.1rem)}
+ .hero-copy{font-size:.94rem}.hero-visual{max-width:570px;width:100%;margin:auto}.dashboard{transform:none}
+ section{padding:70px 0}.section-head{display:block}.section-head p{margin-top:12px}
+ .services-grid,.projects-grid,.lab-layout,.contact-wrap{grid-template-columns:1fr}
+ .service-card p{min-height:0}.process{gap:10px}
+ .trust-inner{justify-content:center;text-align:center}.trust-tags{justify-content:center}
+ .form-grid{grid-template-columns:1fr}.contact-form .full{grid-column:auto}
+}
+@media(max-width:420px){.metric-grid{gap:6px}.metric{padding:9px}.metric b{font-size:1.2rem}.issue{font-size:.68rem}.hero-actions .btn{width:100%}.process{grid-template-columns:1fr 1fr}.contact-form{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav container" aria-label="التنقل الرئيسي">
+  <a class="brand" href="#home" aria-label="Spicer home"><span class="brand-mark">S_</span><span>SPI<span>CER</span></span></a>
+  <div class="nav-links" id="navLinks">
+   <a href="#services">الخدمات</a><a href="#lab">المختبر</a><a href="#projects">المشاريع</a><a href="#process">آلية العمل</a><a href="#faq">الأسئلة</a>
+  </div>
+  <div class="nav-actions"><a class="btn btn-primary" href="#contact">اطلب فحصاً <span class="arrow">↗</span></a><button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button></div>
+ </nav>
+</header>
+<main>
+ <div class="container hero" id="home">
+  <div class="hero-content">
+   <div class="eyebrow">CYBERSECURITY / OFFENSIVE SECURITY</div>
+   <h1>Find the flaw.<br><span>Fix the risk.</span></h1>
+   <p class="hero-copy">الأمان مش مجرد أداة فحص. هو فهم كيف ممكن يتم استغلال النظام، واكتشاف نقاط الضعف قبل أن تتحول إلى خطر حقيقي. أقدّم خدمات <strong>اختبار الاختراق والتقييم الأمني</strong> ضمن نطاق واضح وبموافقة خطية.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#contact">ابدأ بتأمين مشروعك <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#services">استكشف الخدمات <span class="arrow">↓</span></a></div>
+   <div class="hero-meta"><span class="meta-item"><i class="dot"></i> Authorized testing only</span><span class="meta-item">◈ Clear & actionable reports</span></div>
+  </div>
+  <div class="hero-visual reveal">
+   <div class="visual-glow"></div>
+   <div class="dashboard">
+    <div class="dash-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="dash-label">spicer / security-overview</span><span class="dash-label">● LIVE DEMO</span></div>
+    <div class="dash-body">
+     <div class="dash-heading"><strong>SECURITY ASSESSMENT</strong><span class="status">● SAMPLE REPORT</span></div>
+     <div class="metric-grid">
+      <div class="metric"><small>Assets reviewed</small><b>08</b></div><div class="metric"><small>Findings</small><b class="green">06</b></div><div class="metric"><small>Risk status</small><b style="font-size:1rem;color:var(--amber)">REVIEW</b></div>
+     </div>
+     <div class="report-box">
+      <div class="report-title"><b>Sample findings</b><span class="muted mono">PRIORITY</span></div>
+      <div class="issue"><span>Broken access control</span><b class="severity critical">CRITICAL</b></div>
+      <div class="issue"><span>Weak authentication policy</span><b class="severity high">HIGH</b></div>
+      <div class="issue"><span>Missing security headers</span><b class="severity medium">MEDIUM</b></div>
+     </div>
+     <div class="dash-foot"><span>REPORT ID: SPC-DEMO-001</span><span>ILLUSTRATIVE DATA ONLY</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="trust-strip"><div class="container trust-inner"><span>Security approach &amp; methodology</span><div class="trust-tags"><b>OWASP</b><b>WEB SECURITY</b><b>API TESTING</b><b>NETWORK</b><b>REPORTING</b></div></div></div>
+
+ <section id="services"><div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">WHAT I DO</div><h2>Security services</h2></div><p>خدمات أمنية عملية تساعدك على فهم مستوى الحماية، تحديد المخاطر، واتخاذ خطوات واضحة لمعالجتها.</p></div>
+  <div class="services-grid">
+   <article class="service-card reveal"><div class="card-top"><span class="icon-box">⌘</span><span class="card-index">01 / WEB</span></div><h3>Web &amp; API Penetration Testing</h3><div class="ar-title">فحص المواقع والواجهات البرمجية</div><p>تقييم المصادقة والصلاحيات وإدارة الجلسات ومدخلات المستخدم، مع مراجعة المخاطر الشائعة وفق OWASP.</p><div class="card-bottom"><span>حسب نطاق المشروع</span><span>WEB · API</span></div></article>
+   <article class="service-card reveal"><div class="card-top"><span class="icon-box">▣</span><span class="card-index">02 / MOBILE</span></div><h3>Mobile App Security</h3><div class="ar-title">تقييم أمان تطبيقات الهاتف</div><p>مراجعة تخزين البيانات محلياً، آليات تسجيل الدخول، الاتصال بالخادم، وإعدادات التطبيق الأمنية.</p><div class="card-bottom"><span>حسب نطاق المشروع</span><span>ANDROID · IOS</span></div></article>
+   <article class="service-card reveal"><div class="card-top"><span class="icon-box">⌁</span><span class="card-index">03 / NETWORK</span></div><h3>Network Security Assessment</h3><div class="ar-title">تقييم أمن الشبكات</div><p>مراجعة الخدمات المكشوفة، إعدادات الشبكة، تقسيم الوصول، ونقاط الضعف المحتملة في بيئة العمل.</p><div class="card-bottom"><span>حسب حجم الشبكة</span><span>NETWORK</span></div></article>
+   <article class="service-card reveal"><div class="card-top"><span class="icon-box">◎</span><span class="card-index">04 / AWARENESS</span></div><h3>Security Awareness</h3><div class="ar-title">التوعية الأمنية للفرق</div><p>جلسات توعوية وتمارين محاكاة مصرح بها لمساعدة الموظفين على تمييز التصيد وحماية الحسابات.</p><div class="card-bottom"><span>جلسات حسب الحاجة</span><span>PEOPLE</span></div></article>
+  </div>
+ </div></section>
+
+ <section id="lab"><div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">INTERACTIVE DEMONSTRATION</div><h2>Explore the lab</h2></div><p>جرّب نماذج تفاعلية بسيطة توضح طريقة عرض نتائج الفحص. جميع النتائج تجريبية ولا يتم إرسال أي طلبات إلى أهداف حقيقية.</p></div>
+  <div class="lab-layout">
+   <div class="terminal reveal"><div class="terminal-head"><strong>spicer@lab:~ / SpiceScan</strong><div class="window-dots"><i></i><i></i><i></i></div></div><div class="terminal-body"><pre id="out"><span class="accent">$</span> spicescan --target demo.local --simulate
+<span class="accent">[ ready ]</span> Waiting for demo scan...
+<span class="accent">[ info ]</span> Safe simulation environment.</pre><div class="terminal-actions"><button class="btn btn-primary" id="run">Run demo scan <span class="arrow">↗</span></button><small>SIMULATION MODE / NO NETWORK</small></div></div></div>
+   <div class="pass-card reveal"><h3>PassMeter / Password check</h3><p>قيّم قوة كلمة مرور تجريبية محلياً داخل متصفحك. لا تدخل كلمة مرور حقيقية.</p><div class="field"><label for="pw">Test password</label><input id="pw" type="password" autocomplete="off" placeholder="Type a sample password"></div><div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div><div class="strength-label"><span id="strengthText">WAITING</span><span id="strengthScore">0 / 5</span></div><div class="checks"><span class="check" id="c1">At least 12 characters</span><span class="check" id="c2">Uppercase & lowercase</span><span class="check" id="c3">Contains a number</span><span class="check" id="c4">Special character</span></div></div>
+  </div>
+ </div></section>
+
+ <section id="projects"><div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">SELECTED WORK</div><h2>Projects &amp; tools</h2></div><p>نماذج لأدوات ومشاريع أمنية توضح الاهتمام بالاستطلاع، مراجعة الإعدادات، والتوعية الأمنية.</p></div>
+  <div class="projects-grid">
+   <article class="project-card reveal"><div class="card-top"><span class="icon-box">⌕</span><span class="card-index">TOOL / 01</span></div><h3>SpiceScan</h3><p>A lightweight reconnaissance utility for organizing discovered subdomains and exposure indicators.</p><p class="ar-desc">أداة استطلاع لترتيب النطاقات الفرعية المكتشفة ومؤشرات التعرض.</p><div class="project-footer"><span class="tech">PYTHON</span><span class="project-link">RECON TOOL</span></div></article>
+   <article class="project-card reveal"><div class="card-top"><span class="icon-box">⌗</span><span class="card-index">TOOL / 02</span></div><h3>HeaderGuard</h3><p>A security-header review tool that highlights missing configurations and practical improvements.</p><p class="ar-desc">أداة لمراجعة ترويسات الحماية وتوضيح الإعدادات الناقصة والتحسينات المقترحة.</p><div class="project-footer"><span class="tech">GO</span><span class="project-link">CONFIG REVIEW</span></div></article>
+   <article class="project-card reveal"><div class="card-top"><span class="icon-box">◉</span><span class="card-index">TOOL / 03</span></div><h3>PhishDrill</h3><p>A consent-based phishing awareness training concept for internal teams and organizations.</p><p class="ar-desc">مفهوم تدريبي لمحاكاة التصيد بموافقة الإدارة وضمن بيئة داخلية.</p><div class="project-footer"><span class="tech">NODE.JS</span><span class="project-link">AWARENESS</span></div></article>
+   <article class="project-card reveal"><div class="card-top"><span class="icon-box">▤</span><span class="card-index">LAB / 04</span></div><h3>RedNest HomeLab</h3><p>An isolated environment for learning, testing and practicing Active Directory defense.</p><p class="ar-desc">مختبر معزول للتعلم والتجربة والتدرب على حماية Active Directory.</p><div class="project-footer"><span class="tech">PROXMOX</span><span class="project-link">HOME LAB</span></div></article>
+  </div>
+ </div></section>
+
+ <section id="process"><div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">CLEAR PROCESS</div><h2>How the engagement works</h2></div><p>من أول اتفاق إلى إعادة الفحص: خطوات واضحة، نطاق محدد، ونتائج قابلة للتنفيذ.</p></div>
+  <div class="process">
+   <article class="process-card reveal"><h3>Scope &amp; approval</h3><p>تحديد الأهداف والنطاق والحصول على موافقة خطية واتفاقية سرية عند الحاجة.</p></article>
+   <article class="process-card reveal"><h3>Security testing</h3><p>تنفيذ الاختبارات المتفق عليها فقط، مع مراعاة استقرار الأنظمة والبيانات.</p></article>
+   <article class="process-card reveal"><h3>Findings &amp; report</h3><p>تقرير واضح يشرح الأثر ومستوى الخطورة والأدلة وخطوات المعالجة.</p></article>
+   <article class="process-card reveal"><h3>Retest &amp; verify</h3><p>إعادة اختبار الملاحظات التي تمت معالجتها للتحقق من فعالية الإصلاح.</p></article>
+  </div>
+ </div></section>
+
+ <section id="faq"><div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">FAQ</div><h2>Frequently asked questions</h2></div><p>إجابات مختصرة عن آلية الفحص وحدوده وطريقة تسليم النتائج.</p></div>
+  <div class="faq reveal">
+   <details><summary>هل يمكن أن يؤثر الفحص على عمل الموقع؟</summary><p>يتم تحديد الاختبارات الحساسة مسبقاً، ويمكن تنسيق نافذة اختبار مناسبة أو استخدام بيئة تجريبية لتقليل التأثير على الخدمة.</p></details>
+   <details><summary>هل يمكن فحص أي موقع أو حساب؟</summary><p>لا. يتم فحص الأنظمة التي تملكها أو لديك تفويض رسمي وصريح لاختبارها، وضمن النطاق المتفق عليه فقط.</p></details>
+   <details><summary>ماذا يتضمن التقرير الأمني؟</summary><p>وصف الملاحظة، مستوى الخطورة، الأثر المحتمل، الأدلة ذات الصلة، وتوصيات عملية لمعالجة المشكلة.</p></details>
+   <details><summary>هل تتم إعادة الفحص بعد الإصلاح؟</summary><p>يمكن الاتفاق على إعادة اختبار الملاحظات للتحقق من أن المعالجة تمت بالشكل الصحيح.</p></details>
+  </div>
+ </div></section>
+
+ <section id="contact"><div class="container contact-wrap">
+  <div class="contact-copy reveal"><div class="eyebrow">LET'S SECURE IT</div><h2>Make your next move a safer one.</h2><p>عندك موقع أو تطبيق أو شبكة وبدك تعرف مستوى حمايتها؟ ابعث تفاصيل أولية، وبنحدد نطاق العمل والخطوة المناسبة.</p><div class="contact-note"> <strong>Responsible testing only.</strong><br>كل أعمال الفحص تتطلب موافقة واضحة وتحديداً مسبقاً للنطاق.</div></div>
+  <form class="contact-form reveal" id="frm">
+   <div class="form-grid">
+    <div class="field"><label for="name">الاسم</label><input id="name" name="name" required placeholder="اسمك"></div>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" required placeholder="name@example.com"></div>
+    <div class="field full"><label for="service">الخدمة المطلوبة</label><select id="service" name="service"><option>فحص موقع أو API</option><option>فحص تطبيق هاتف</option><option>تقييم أمن شبكة</option><option>توعية أمنية</option><option>استشارة أمنية</option></select></div>
+    <div class="field full"><label for="details">تفاصيل المشروع</label><textarea id="details" name="details" required placeholder="احكي باختصار عن النظام أو الخدمة التي ترغب بفحصها..."></textarea></div>
+   </div>
+   <button class="btn btn-primary" type="submit">إرسال الطلب <span class="arrow">↗</span></button>
+   <p class="form-status" id="ok" role="status" aria-live="polite"></p>
+  </form>
+ </div></section>
+</main>
+<footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">S_</span><span>SPI<span>CER</span></span></a><p>© <span id="year"></span> Spicer. Security with permission. Built with purpose.</p><div class="footer-links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></footer>
+<script>
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+// Mobile navigation
+const menuBtn = $('menuBtn'), navLinks = $('navLinks');
+menuBtn.addEventListener('click', () => {
+ const open = navLinks.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded', String(open));
+ menuBtn.textContent = open ? '×' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='☰';
+}));
+
+// Safe, local-only terminal simulation
+const scanLines = [
+ ['accent','$ spicescan --target demo.local --simulate'],
+ ['','[•] Initializing isolated demo environment...'],
+ ['','[•] Loading sample asset inventory...'],
+ ['accent','[+] api.demo.local     443/tcp   sample'],
+ ['accent','[+] dev.demo.local      22/tcp    sample'],
+ ['warn','[!] Example finding: development host exposure'],
+ ['warn','[!] Example finding: review security headers'],
+ ['accent','[✓] Simulation completed. No network traffic sent.']
+];
+$('run').addEventListener('click', () => {
+ const button = $('run'), output = $('out');
+ button.disabled = true; button.textContent = 'Scanning demo...';
+ output.textContent = '';
+ let index = 0;
+ const next = () => {
+  if (index >= scanLines.length) { button.disabled = false; button.innerHTML = 'Run demo scan <span class="arrow">↗</span>'; return; }
+  const [kind, line] = scanLines[index++];
+  const row = document.createElement('div'); if (kind) row.className = kind; row.textContent = line;
+  output.appendChild(row); setTimeout(next, 430);
+ };
+ next();
+});
+
+// Password strength meter — no password is stored or transmitted.
+$('pw').addEventListener('input', e => {
+ const value = e.target.value;
+ const tests = [
+  value.length >= 12,
+  /[a-z]/.test(value) && /[A-Z]/.test(value),
+  /\d/.test(value),
+  /[^A-Za-z0-9]/.test(value)
+ ];
+ const score = value ? tests.filter(Boolean).length + (value.length >= 16 ? 1 : 0) : 0;
+ const labels = ['VERY WEAK','WEAK','FAIR','GOOD','STRONG','VERY STRONG'];
+ const colors = ['#ff6d79','#ff806d','#ffc66d','#b8dc83','#8bffad','#8bffad'];
+ $('strengthFill').style.width = value ? `${Math.min(score,5)*20}%` : '0%';
+ $('strengthFill').style.background = colors[Math.min(score,5)];
+ $('strengthText').textContent = value ? labels[Math.min(score,5)] : 'WAITING';
+ $('strengthScore').textContent = `${Math.min(score,5)} / 5`;
+ tests.forEach((ok,i) => $('c'+(i+1)).classList.toggle('ok',ok));
+});
+
+// Entrance motion, with reduced-motion support.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);} });
+ }, {threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); }
+
+// This is a front-end demo form. It does not transmit or store submitted data.
+$('frm').addEventListener('submit', e => {
+ e.preventDefault();
+ $('ok').textContent = 'تم التحقق من البيانات محلياً. هذا نموذج واجهة فقط ولم يتم إرسال الطلب.';
+ e.target.reset();
+ $('strengthFill').style.width = '0%';
+});
+</script>
+</body>
+</html>
